@@ -1,4 +1,40 @@
-# 班级投屏 (Classroom Cast)
+# 班级投屏 · Classroom Cast
+
+面向科大讯飞 86 英寸国产教学一体机的统信 UOS 20 投屏接收端。老师可以用手机展示作业、用电脑共享课件，在大屏上直接批注或切回桌面。
+
+**[下载 v3.9.2 一体机安装包 · amd64 · 378 MiB](https://github.com/pyvod/classroom-cast/releases/download/v3.9.2/classroom-cast_3.9.2-1_amd64.deb)**　[版本说明与校验文件](https://github.com/pyvod/classroom-cast/releases/tag/v3.9.2)　[硬件对照表、安装与排障](docs/UOS-3.9.2.md)
+
+## 先看一体机配置
+
+| 部件 | 本版适配范围 |
+| --- | --- |
+| 系统 | 统信 UOS 20 桌面版，X11，`amd64`（x86-64） |
+| 处理器 | 兆芯开先 KX-U6780A |
+| 显卡 | 兆芯 ZX-E C960 或风华二号 Fantasy II-M，支持 H.264 硬解优先和软解回退 |
+| 安卓原生无线投屏 | 优先复用可用的 Wi-Fi Direct 并发接口。随包驱动适配 RTL8822CE（`10ec:c822`）和内核 `4.19.0-amd64-desktop`，需要通过 ABI 检查 |
+
+同尺寸设备可能使用不同硬件。请用 `dpkg --print-architecture` 确认架构。ARM64 和 LoongArch 设备需要对应架构的安装包。
+
+## 安装到教学大屏
+
+退出投屏程序，将上方的 DEB 和 [SHA256SUMS](https://github.com/pyvod/classroom-cast/releases/download/v3.9.2/SHA256SUMS) 放到同一目录。请在空闲时使用有线网络安装，并确认一体机可以访问 UOS 软件源或本地镜像。需要换无线驱动时先断开 Wi-Fi 和热点。
+
+```bash
+sha256sum -c SHA256SUMS
+sudo apt install ./classroom-cast_3.9.2-1_amd64.deb
+```
+
+校验显示 `OK` 后再执行第二条命令。安装完成后注销并重新登录，使用普通账号打开「班级投屏」。
+
+- **iPhone / iPad**　连接同一可互访网络，在控制中心点「屏幕镜像」。
+- **安卓手机**　大屏点「安卓投屏」，手机点「无线投屏」。也可扫码，在网页「连接帮助与客户端下载」里获取安卓客户端。
+- **电脑**　用 Edge 或 Chrome 打开大屏投屏地址，选择共享窗口或整个屏幕。
+- **课堂批注**　点右下角「工具」即可批注、收起工具条或返回桌面。
+
+当前 UOS 发行版通过 Releases 提供安装包。下方保留早期源码版的开发说明，安装 v3.9.2 请使用上面的 DEB。
+
+<details>
+<summary>早期源码版说明与目录结构</summary>
 
 **统信UOS班级大屏一体机手机投屏软件**
 
@@ -139,3 +175,5 @@ A: 当前需要保持手机亮屏。可以在手机设置中将自动锁屏时�
 ## License
 
 MIT License
+
+</details>
